@@ -1,0 +1,8 @@
+﻿# Local/runtime artifacts
+src/.tmp/
+src/.build/
+__pycache__/
+*.pyc
+
+# Private local paper project (keep local, do not push)
+src/projects/article/小论文/
