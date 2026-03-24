@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LaTeX 项目编辑器</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>LaTeX 项目编辑器</h1>
+      <div class="actions">
+        <label class="entry-box">
+          入口文件
+          <input id="entryFileInput" type="text" value="main.tex" />
+        </label>
+        <button id="compileBtn">编译项目</button>
+        <label class="toggle">
+          <input type="checkbox" id="autoCompileToggle" checked />
+          自动编译
+        </label>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>文件</h2>
+          <div class="side-actions">
+            <button id="importProjectBtn" class="mini">导入项目</button>
+            <button id="newFileBtn" class="mini">+ 文件</button>
+            <button id="newFolderBtn" class="mini">+ 文件夹</button>
+            <button id="deleteBtn" class="mini danger">删除</button>
+          </div>
+        </div>
+        <div id="treeRoot" class="tree-root"></div>
+        <input id="folderInput" type="file" webkitdirectory directory multiple hidden />
+      </aside>
+
+      <section class="panel editor-panel">
+        <h2>编辑器：<span id="currentFileText">-</span></h2>
+        <div id="tabsBar" class="tabs-bar"></div>
+        <textarea id="editor"></textarea>
+      </section>
+
+      <section class="panel preview-panel">
+        <h2>PDF 预览</h2>
+        <div class="preview-tools">
+          <label class="toggle">
+            <input id="clickJumpToggle" type="checkbox" />
+            点击定位模式
+          </label>
+        </div>
+        <div id="previewHint" class="preview-hint">默认模式：原生高清预览（含工具栏）。开启“点击定位模式”后可点 PDF 跳转源码。</div>
+        <iframe id="previewFrame" class="preview-frame" title="PDF 预览"></iframe>
+        <div id="clickToolbar" class="click-toolbar preview-hidden">
+          <button id="zoomOutBtn" class="mini">-</button>
+          <span id="zoomText">100%</span>
+          <button id="zoomInBtn" class="mini">+</button>
+          <button id="zoomResetBtn" class="mini">重置</button>
+        </div>
+        <div id="previewContainer" class="preview-container preview-hidden"></div>
+      </section>
+    </main>
+
+    <section class="log-panel">
+      <div class="log-meta">
+        <span id="statusText">就绪</span>
+        <span id="engineText">编译器：-</span>
+        <span id="durationText">耗时：-</span>
+      </div>
+      <pre id="logOutput"></pre>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
